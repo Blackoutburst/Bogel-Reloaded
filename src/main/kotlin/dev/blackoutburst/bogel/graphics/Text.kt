@@ -84,12 +84,12 @@ class Text(var x: Float, var y: Float, var size: Float = 16f, initialText: Strin
             }
         }
 
-    var width: Float = size
+    val width: Float
         get() {
             return (text.length * size) - ((text.length - 1) * size * 4 / 8f)
         }
 
-    var height: Float = size
+    val height: Float
         get() {
             return size
         }
