@@ -147,8 +147,8 @@ class Color {
 
             fun f(n: Float): Float {
                 val k = (n + h * 12) % 12
-                val a = s * Math.min(l, 1 - l)
-                return (l - a * Math.max(Math.min(Math.min(k - 3, 9 - k), 1.0f), -1.0f)).toFloat()
+                val a = s * l.coerceAtMost(1 - l)
+                return (l - a * (k - 3).coerceAtMost(9 - k).coerceAtMost(1.0f).coerceAtLeast(-1.0f))
             }
 
             val r = f(0f)

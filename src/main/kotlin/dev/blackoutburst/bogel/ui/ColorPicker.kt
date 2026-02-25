@@ -77,9 +77,8 @@ class ColorPicker(var x: Float, var y: Float, var width: Float, var height: Floa
             val black = Color(0.0f, 0.0f, 0.0f, 1.0f)
 
             val topMix = white.mix(color, uvX)
-            val bottomMix = black
 
-            val finalColor = topMix.mix(bottomMix, 1 - uvY)
+            val finalColor = topMix.mix(black, 1 - uvY)
             return finalColor
         }
         return currentColor

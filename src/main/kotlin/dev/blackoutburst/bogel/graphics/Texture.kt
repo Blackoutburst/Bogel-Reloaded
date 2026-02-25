@@ -26,7 +26,7 @@ class Texture {
                 height,
                 comp,
                 4
-            )
+            ) ?: throw Exception()
 
             glTexImage2D(
                 GL_TEXTURE_2D,
@@ -41,7 +41,7 @@ class Texture {
             )
 
             comp.clear()
-            data?.let { STBImage.stbi_image_free(it) }
+            STBImage.stbi_image_free(data)
 
             glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_NEAREST)
             glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_NEAREST)
@@ -79,7 +79,7 @@ class Texture {
             )
 
             comp.clear()
-            data?.let { STBImage.stbi_image_free(it) }
+            STBImage.stbi_image_free(data)
 
             glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_NEAREST)
             glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_NEAREST)
