@@ -1,0 +1,9 @@
+#pragma once
+
+static const char 2D_VERT[] = {
+    #embed "2D.vert", 0
+}
+static const char 2D_FRAG[] = {
+    #embed "2D.frag", 0
+}
+
