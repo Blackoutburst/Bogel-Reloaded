@@ -1,0 +1,21 @@
+#pragma once
+
+#include <stdlib.h>
+#include <string.h>
+#include "gl/opengl.uhh"
+#include "glfw/glfw3.h"
+
+namespace Window {
+    self {
+        GLFWwindow* handle
+        I8 title[128]
+        U8 isOpen
+        I32 width
+        I32 height
+    }
+
+    It* create(I8[], I32, I32)
+    U0 update(It, lambda block(U0) -> U0)
+    U0 clear(lambda block(U0) -> U0)
+    U0 destroy(It, lambda block(U0) -> U0)
+}

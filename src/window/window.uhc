@@ -1,0 +1,50 @@
+#include "window/window.uhh"
+
+namespace Window {
+
+    It* create(I8 title[], I32 width, I32 height) {
+        It* window = (It*)malloc(sizeof(It*))
+        if (!glfwInit()) exit(1)
+        
+        memcpy(window->title, title, 128)
+        window->width = width
+        window->height = height
+        window->isOpen = 1
+
+        glfwWindowHint(GLFW_CONTEXT_VERSION_MAJOR, 3)
+        glfwWindowHint(GLFW_CONTEXT_VERSION_MINOR, 3)
+        glfwWindowHint(GLFW_OPENGL_FORWARD_COMPAT, GLFW_TRUE)
+        glfwWindowHint(GLFW_OPENGL_PROFILE, GLFW_OPENGL_CORE_PROFILE)
+        window->handle = glfwCreateWindow(window->width, window->height, window->title, NULL, NULL)
+        if (!window->handle) {
+            glfwTerminate()
+            exit(2)
+        }
+
+        glfwMakeContextCurrent(window->handle)
+
+        #if defined(_WIN32) || defined(_WIN64)
+            glewInit()
+        #endif
+
+        return window
+    }
+
+    void update(It window, lambda block(U0) -> U0) {
+        glfwSwapBuffers(window.handle)
+        glfwPollEvents()
+        block()
+    }
+
+    void clear(lambda block(U0) -> U0) {
+        glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT)
+        block()
+    }
+
+    U0 destroy(It window, lambda block(U0) -> U0) {
+        glfwDestroyWindow(window.handle)
+        glfwTerminate()
+    
+        block()
+    }
+}
