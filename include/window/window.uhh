@@ -7,15 +7,14 @@
 
 namespace Window {
     self {
-        GLFWwindow* handle
-        I8 title[128]
-        U8 isOpen
-        I32 width
-        I32 height
+        GLFWwindow* handle = NULL
+        I8 title[128] = {0}
+        I32 width = 800
+        I32 height = 600
     }
 
-    It* create(I8[], I32, I32)
-    U0 update(It, lambda block(U0) -> U0)
-    U0 clear(lambda block(U0) -> U0)
-    U0 destroy(It, lambda block(U0) -> U0)
+    It create(const I8[], I32, I32)
+    U0 update(It)
+    U0 clear()
+    U0 destroy(It)
 }

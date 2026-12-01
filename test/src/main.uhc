@@ -1,0 +1,14 @@
+#include "window/window.uhh"
+
+I32 main() {
+    Window window = Window.create("Test Bogel", 1280, 720)
+
+    while(!glfwWindowShouldClose(window.handle)) {
+        Window.clear()
+        Window.update(window)
+    }
+    
+    Window.destroy(window)
+
+    return 0
+}

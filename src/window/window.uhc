@@ -2,26 +2,26 @@
 
 namespace Window {
 
-    It* create(I8 title[], I32 width, I32 height) {
-        It* window = (It*)malloc(sizeof(It*))
+    It create(const I8 title[], I32 width, I32 height) {
         if (!glfwInit()) exit(1)
         
-        memcpy(window->title, title, 128)
-        window->width = width
-        window->height = height
-        window->isOpen = 1
-
+        It window
+        strncpy(window.title, title, sizeof(window.title) - 1)
+        window.width = width
+        window.height = height
+        
+        
         glfwWindowHint(GLFW_CONTEXT_VERSION_MAJOR, 3)
         glfwWindowHint(GLFW_CONTEXT_VERSION_MINOR, 3)
         glfwWindowHint(GLFW_OPENGL_FORWARD_COMPAT, GLFW_TRUE)
         glfwWindowHint(GLFW_OPENGL_PROFILE, GLFW_OPENGL_CORE_PROFILE)
-        window->handle = glfwCreateWindow(window->width, window->height, window->title, NULL, NULL)
-        if (!window->handle) {
+        window.handle = glfwCreateWindow(window.width, window.height, window.title, NULL, NULL)
+        if (!window.handle) {
             glfwTerminate()
             exit(2)
         }
 
-        glfwMakeContextCurrent(window->handle)
+        glfwMakeContextCurrent(window.handle)
 
         #if defined(_WIN32) || defined(_WIN64)
             glewInit()
@@ -30,21 +30,17 @@ namespace Window {
         return window
     }
 
-    void update(It window, lambda block(U0) -> U0) {
+    U0 update(It window) {
         glfwSwapBuffers(window.handle)
         glfwPollEvents()
-        block()
     }
 
-    void clear(lambda block(U0) -> U0) {
+    U0 clear() {
         glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT)
-        block()
     }
 
-    U0 destroy(It window, lambda block(U0) -> U0) {
+    U0 destroy(It window) {
         glfwDestroyWindow(window.handle)
         glfwTerminate()
-    
-        block()
     }
 }
